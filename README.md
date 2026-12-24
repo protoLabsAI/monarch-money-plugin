@@ -31,12 +31,17 @@ budgets — read-only.
 
 ## Install & enable
 
+From a protoAgent checkout (or use **Settings → Plugins** in the console):
+
 ```bash
-# From a running protoAgent (or the console Plugins panel):
 python -m server plugin install https://github.com/protoLabsAI/monarch-money-plugin
 ```
 
-Then, in **Settings → Monarch Money**:
+The plugin is off after install. Enable `monarch-money` in **Settings → Plugins**, or set
+`plugins.enabled: [monarch-money]` in `config/langgraph-config.yaml`. Its settings only appear once
+it is enabled.
+
+Then, in **Settings → Plugins → Monarch Money**:
 
 1. Toggle **Enable Monarch Money** on and save.
 2. On first connect a **browser opens** — sign in to Monarch and approve access. You

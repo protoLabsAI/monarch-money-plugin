@@ -31,7 +31,7 @@ budgets vs. actuals, cash flow, or recurring/subscription bills.
    **do not fan out `monarch__*` calls until this returns success.** If it reports a timeout,
    tell the user to finish the approval in the open tab, then call it again. (If no
    `monarch__*` tools are bound at all, the connector isn't enabled — tell the user to turn
-   it on in **Settings → Monarch Money**.) Don't guess figures.
+   it on in **Settings → Plugins → Monarch Money**.) Don't guess figures.
 2. **Pick the narrowest tool** for the question (accounts vs. transactions vs. budgets)
    and pass concrete filters — date ranges, category, merchant, account — so you pull
    only what you need rather than dumping the whole ledger into context.
@@ -48,7 +48,8 @@ budgets vs. actuals, cash flow, or recurring/subscription bills.
 - **One approval, not one per call.** Prefer `monarch_ensure_authorized` to establish auth
   up front; it primes the cached token once. Token *expiry* never reopens the browser — the
   bridge refreshes silently. A browser only reopens on first connect or a revoked grant.
-- To connect: enable the plugin in **Settings → Monarch Money**, then complete the
+- To connect: enable the plugin in **Settings → Plugins**, turn on **Enable Monarch Money** in
+  **Settings → Plugins → Monarch Money**, then complete the
   browser approval that pops up. The rail view shows the connection state
   (Disabled → Node required → Authorize in browser → Connected).
 - Access is managed/revoked in the Monarch app under **Settings → Integrations** (not
